@@ -9,7 +9,6 @@ const iconPaths = {
   brain: 'M9 4a3 3 0 0 0-3 3 3 3 0 0 0-2 5 3 3 0 0 0 2 5 3 3 0 0 0 6 1V6a3 3 0 0 0-3-2zM15 4a3 3 0 0 1 3 3 3 3 0 0 1 2 5 3 3 0 0 1-2 5 3 3 0 0 1-6 1V6a3 3 0 0 1 3-2zM7 12h2m6 0h2',
   terminal: 'M3 4h18v16H3zM7 9l3 3-3 3m6 0h4', database: 'M4 6c0-2 4-4 8-4s8 2 8 4-4 4-8 4-8-2-8-4zm0 0v12c0 2 4 4 8 4s8-2 8-4V6M4 12c0 2 4 4 8 4s8-2 8-4',
   award: 'M8 14 5 22l7-3 7 3-3-8M12 2a7 7 0 1 0 0 14 7 7 0 0 0 0-14zM12 6v6m-3-3h6',
-  download: 'M12 3v12m-5-5 5 5 5-5M4 16v5h16v-5',
   mail: 'M3 5h18v14H3zM3 6l9 7 9-7', phone:'M5 3h4l2 5-3 2a13 13 0 0 0 6 6l2-3 5 2v4c0 1-1 2-2 2C10 21 3 14 3 5c0-1 1-2 2-2z',
   pin:'M12 22s7-7 7-13a7 7 0 1 0-14 0c0 6 7 13 7 13zM12 6a3 3 0 1 0 0 6 3 3 0 0 0 0-6z',
   linkedin:'M4 9v11M4 4v.01M9 20V9h4v2c1-2 6-2 6 3v6',
@@ -23,7 +22,7 @@ const iconPaths = {
 function Icon({ name, size = 19, className = '' }) {
   return <svg className={className} width={size} height={size} viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.7" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true"><path d={iconPaths[name] || iconPaths.code}/></svg>
 }
-const ResumeLink = ({ compact = false }) => <a className={compact ? 'button button-mini button-outline' : 'button button-outline'} href="./resume.pdf" download="Bittu_Kumar_Resume.pdf"><Icon name="download" size={18}/> Résumé</a>
+const ResumeLink = ({ compact = false }) => <a className={compact ? 'button button-mini button-outline' : 'button button-outline'} href="./resume.pdf" target="_blank" rel="noopener noreferrer"><Icon name="book" size={18}/> View Résumé</a>
 
 function Header({ theme, onToggle }) {
   const [open, setOpen] = useState(false)
@@ -74,9 +73,8 @@ function Hero() {
         </div>
         <div className="portrait-caption"><div><strong>Bittu Kumar</strong><span>CSE (AI &amp; ML) · Class of 2028</span></div><div className="portrait-icon"><Icon name="code" size={24}/></div></div>
       </div>
-      <div className="portrait-note"><Icon name="award" size={24}/><div><b>Oracle certified</b><span>3 AI credentials</span></div></div>
     </div>
-    <div className="hero-stats"><div><strong>8.8<span>/10</span></strong><span>Current CGPA</span></div><div><strong>03</strong><span>Oracle certifications</span></div><div><strong>2028</strong><span>Expected graduation</span></div><div><strong>04</strong><span>Featured projects &amp; repositories</span></div></div>
+    <div className="hero-stats"><div><strong>8.8<span>/10</span></strong><span>Current CGPA</span></div><div><strong>03</strong><span>Oracle certifications</span></div><div><strong>2028</strong><span>Graduation year</span></div><div><strong>04</strong><span>Featured projects &amp; repositories</span></div></div>
   </div></section>
 }
 
@@ -149,5 +147,5 @@ function initialTheme() {try {const saved=localStorage.getItem('portfolio-pro-th
 export default function App(){
   const [theme,setTheme]=useState(initialTheme)
   useEffect(()=>{document.documentElement.dataset.theme=theme;document.querySelector('meta[name="theme-color"]')?.setAttribute('content',theme==='dark'?'#080e1c':'#f5f7fb');try{localStorage.setItem('portfolio-pro-theme',theme)}catch{}},[theme])
-  return <><a className="skip-link" href="#main">Skip to content</a><Header theme={theme} onToggle={()=>setTheme(t=>t==='dark'?'light':'dark')}/><main id="main"><Hero/><About/><Projects/><Skills/><Education/><Certifications/><Contact/></main><footer className="footer"><div className="wrap footer-inner"><div><a className="brand" href="#home"><span className="brand-logo">BK<span>.</span></span><span>Bittu Kumar</span></a><p>© {new Date().getFullYear()} Bittu Kumar</p></div><div className="footer-links"><a href={github}>GitHub</a><a href={contact.linkedin}>LinkedIn</a><a href="./resume.pdf" download="Bittu_Kumar_Resume.pdf">Résumé</a><a href="#home">Back to top ↑</a></div></div></footer></>
+  return <><a className="skip-link" href="#main">Skip to content</a><Header theme={theme} onToggle={()=>setTheme(t=>t==='dark'?'light':'dark')}/><main id="main"><Hero/><About/><Projects/><Skills/><Education/><Certifications/><Contact/></main><footer className="footer"><div className="wrap footer-inner"><div><a className="brand" href="#home"><span className="brand-logo">BK<span>.</span></span><span>Bittu Kumar</span></a><p>© {new Date().getFullYear()} Bittu Kumar</p></div><div className="footer-links"><a href={github}>GitHub</a><a href={contact.linkedin}>LinkedIn</a><a href="./resume.pdf" target="_blank" rel="noopener noreferrer">View Résumé</a><a href="#home">Back to top ↑</a></div></div></footer></>
 }

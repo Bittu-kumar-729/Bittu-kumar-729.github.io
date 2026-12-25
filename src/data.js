@@ -48,7 +48,7 @@ export const skills = [
   { title: 'Additional exposure', icon:'database', items: ['Node.js', 'Express.js', 'MySQL', 'Data preprocessing'] }
 ]
 export const education = [
-  { period:'2024 — 2028 (expected)', level:'Bachelor of Technology', institution:'Haldia Institute of Technology', detail:'Computer Science & Engineering (AI & ML)', location:'Haldia, West Bengal', metric:'8.8 / 10', metricLabel:'CGPA' },
+  { period:'2024 — 2028', level:'Bachelor of Technology', institution:'Haldia Institute of Technology', detail:'Computer Science & Engineering (AI & ML)', location:'Haldia, West Bengal', metric:'8.8 / 10', metricLabel:'CGPA' },
   { period:'2023', level:'Intermediate', institution:'Raj Narayan College', detail:'Bihar School Examination Board (BSEB)', location:'Hajipur, Vaishali, Bihar', metric:'78.6%', metricLabel:'Score' },
   { period:'2021', level:'Matriculation', institution:'Shri Laxmi Narayan Saraswati Vidya Mandir', detail:'Central Board of Secondary Education (CBSE)', location:'Bhagwanpur, Vaishali, Bihar', metric:'91.8%', metricLabel:'Score' }
 ]

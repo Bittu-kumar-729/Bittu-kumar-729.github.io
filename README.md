@@ -2,7 +2,7 @@
 
 [View the live portfolio](https://bittu-kumar-729.github.io/)
 
-A responsive React portfolio covering software development and AI/ML, with project showcases, education, Oracle certifications, an accessible theme switch, and a downloadable résumé.
+A responsive React portfolio covering software development and AI/ML, with project showcases, education, Oracle certifications, an accessible theme switch, and a viewable résumé PDF.
 
 ## Local development
 

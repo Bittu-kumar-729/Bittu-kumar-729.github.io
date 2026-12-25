@@ -38,3 +38,12 @@ test('resume is a valid local PDF and skills are nonempty', () => {
   assert.ok(readFileSync('public/resume.pdf').subarray(0,5).toString()==='%PDF-')
   assert.ok(skills.every(group=>group.items.length>0))
 })
+
+test('resume opens for viewing, education dates are clean, and photo is badge-free', () => {
+  const app = readFileSync('src/App.jsx', 'utf8')
+  assert.equal(education[0].period, '2024 — 2028')
+  assert.doesNotMatch(app, /Expected graduation|className="portrait-note"|download="Bittu_Kumar_Resume.pdf"/)
+  assert.match(app, /href="\.\/resume\.pdf" target="_blank" rel="noopener noreferrer"/)
+  assert.match(app, /View Résumé/)
+  assert.equal(certifications.length, 3)
+})
