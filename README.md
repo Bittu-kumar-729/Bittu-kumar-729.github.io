@@ -1,5 +1,7 @@
 # Bittu Kumar — Personal Portfolio
 
+[View the live portfolio](https://bittu-kumar-729.github.io/)
+
 A responsive portfolio for a CSE (AI & ML) undergraduate, built with React, Vite and CSS. It highlights projects, technical skills, education and certification.
 
 ## Local development
