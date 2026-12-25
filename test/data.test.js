@@ -1,25 +1,40 @@
 import test from 'node:test'
 import assert from 'node:assert/strict'
-import { github, projects, filters, filterProjects, skills } from '../src/data.js'
+import { existsSync, readFileSync } from 'node:fs'
+import { contact, github, projects, filters, filterProjects, skills, education, certifications } from '../src/data.js'
 
-test('default view shows all projects', () => {
-  assert.equal(filterProjects('All').length, 4)
-})
+test('default view shows all four projects', () => assert.equal(filterProjects('All projects').length, 4))
 test('each filter includes only matching projects', () => {
   for (const filter of filters.slice(1)) {
-    const result = filterProjects(filter)
-    assert.ok(result.length > 0)
-    assert.ok(result.every(project => project.category === filter))
+    const items = filterProjects(filter)
+    assert.ok(items.length > 0 && items.every(project => project.category === filter))
   }
 })
-test('projects have unique ids and public GitHub source links', () => {
+test('project IDs are unique and source links are valid GitHub paths', () => {
   assert.equal(new Set(projects.map(project => project.id)).size, projects.length)
   for (const project of projects) {
     assert.ok(project.url.startsWith(github + '/'))
-    assert.ok(project.technologies.length)
-    assert.ok(project.description.length)
+    assert.ok(project.technologies.length && project.highlights.length)
+    if (project.demo) {
+      const index = 'public/'+project.demo.slice(2)+'index.html'
+      assert.ok(existsSync(index))
+      const html = readFileSync(index,'utf8')
+      for(const match of html.matchAll(/(?:src|href)="\.\/([^"]+\.(?:js|css))"/g)) assert.ok(existsSync(index.replace('index.html',match[1])))
+    }
   }
 })
-test('skill groups are nonempty', () => {
-  assert.ok(skills.every(group => group.items.length > 0))
+test('education and certifications match the supplied records', () => {
+  assert.deepEqual(education.map(e=>e.metric),['8.8 / 10','78.6%','91.8%'])
+  assert.equal(certifications.length,3)
+  assert.equal(new Set(certifications.map(c=>c.id)).size,3)
+})
+test('contact contains only approved details', () => {
+  assert.equal(contact.phone,'+91 6203974227')
+  assert.equal(contact.email,'bittukumar629929@gmail.com')
+  assert.equal(contact.linkedin,'https://www.linkedin.com/in/bittu-kumar-773b20267/')
+  assert.ok(!Object.keys(contact).some(key=>/address|birthday|birthdate/i.test(key)))
+})
+test('resume is a valid local PDF and skills are nonempty', () => {
+  assert.ok(readFileSync('public/resume.pdf').subarray(0,5).toString()==='%PDF-')
+  assert.ok(skills.every(group=>group.items.length>0))
 })

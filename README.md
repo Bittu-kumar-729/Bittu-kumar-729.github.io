@@ -2,7 +2,7 @@
 
 [View the live portfolio](https://bittu-kumar-729.github.io/)
 
-A responsive portfolio for a CSE (AI & ML) undergraduate, built with React, Vite and CSS. It highlights projects, technical skills, education and certification.
+A responsive React portfolio covering software development and AI/ML, with project showcases, education, Oracle certifications, an accessible theme switch, and a downloadable résumé.
 
 ## Local development
 
@@ -11,18 +11,21 @@ Requires Node.js 22.12+ and npm.
 ```bash
 npm install
 npm run dev
+npm test
+npm run build
+npm run preview
 ```
-
-Run `npm test` to check the project data and filters. Run `npm run build` to regenerate the static site in `docs/`, then `npm run preview` to preview the production build.
 
 ## Structure
 
-- `src/App.jsx`: page sections, project filters, theme switch and mobile navigation.
-- `src/data.js`: project links and technical skills.
-- `src/styles.css`: layout, dark/light themes and responsive styles.
-- `docs/`: production files for GitHub Pages (main branch, /docs).
-- `test/`: tests for project data and filters.
+- `src/App.jsx`: page sections, filters, mobile navigation, theme switch and contact actions.
+- `src/data.js`: project links, skills, education, certifications and publicly approved contact information.
+- `src/styles.css`: responsive layout, dark/light themes and motion preferences.
+- `public/resume.pdf`: public-facing résumé.
+- `public/demos/`: static production snapshots of Daylist and Skylens from [React-Projects](https://github.com/Bittu-kumar-729/React-Projects). Refresh snapshots from their production builds when updating the apps.
+- `docs/`: deployable production build (GitHub Pages: main branch, /docs).
+- `test/`: project data, filter, asset and contact checks.
 
-To update the content, edit the source files, build again, and commit the updated `docs/` directory. Project graphics are illustrations, not live demonstrations. The profile image comes from the public GitHub avatar.
+After editing source or public assets, run the tests and regenerate `docs/` before committing. Project preview graphics are illustrative; the live demos link to the working applications.
 
-The portfolio links to GitHub; it does not collect personal information or send messages through a backend.
+The website is static, with no backend, contact form or tracking. Weather data is retrieved from Open-Meteo only when using the Skylens demo.
