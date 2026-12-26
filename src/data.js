@@ -115,8 +115,8 @@ export const skills = [
     icon: "web",
     items: [
       "React.js",
-      "HTML5",
-      "CSS3",
+      "HTML",
+      "CSS",
       "REST APIs"
     ]
   },

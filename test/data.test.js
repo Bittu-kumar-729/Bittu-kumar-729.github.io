@@ -67,3 +67,8 @@ test("resume opens for viewing, education dates are clean, and photo is badge-fr
   assert.match(app, /View Résumé/);
   assert.equal(certifications.length, 3);
 });
+
+test("web development skills use concise standard names", () => {
+  const webSkills = skills.find(group => group.title === "Web development");
+  assert.deepEqual(webSkills.items, ["React.js", "HTML", "CSS", "REST APIs"]);
+});
