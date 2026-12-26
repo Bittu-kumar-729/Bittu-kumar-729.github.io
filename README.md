@@ -29,3 +29,5 @@ npm run preview
 After editing source or public assets, run the tests and regenerate `docs/` before committing. Project preview graphics are illustrative; the live demos link to the working applications.
 
 The website is static, with no backend, contact form or tracking. Weather data is retrieved from Open-Meteo only when using the Skylens demo.
+
+Source files in `src/` and tests are formatted for readability. The compiled assets in `docs/assets/` and bundled demo assets are intentionally minified for production.
