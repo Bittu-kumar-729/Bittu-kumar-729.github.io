@@ -13,6 +13,7 @@
   --muted: #a3b2c8;
   --muted2: #8191a9;
   --accent: #67e3f9;
+  --hero-name: #a1e8ff;
   --accent2: #a5a5ff;
   --accent-text: #041824;
   --border: #22334d;
@@ -35,6 +36,7 @@
   --muted: #455775;
   --muted2: #586b89;
   --accent: #036b9b;
+  --hero-name: #165f8a;
   --accent2: #5546b8;
   --accent-text: #fff;
   --border: #d5dfed;
@@ -365,6 +367,7 @@ h2>span {
 }
 
 .hero h1 {
+  color: var(--hero-name);
   font-size: clamp(4rem,7.4vw,7.35rem);
   font-weight: 850;
   line-height: .97;
