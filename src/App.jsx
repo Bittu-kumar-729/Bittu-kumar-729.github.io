@@ -159,7 +159,7 @@ function Hero() {
         <div className="hero-copy">
           <p className="status"><span className="status-dot" /> Open to internship opportunities</p>
           <p className="hero-intro">Hi, I'm</p>
-          <h1>Bittu <span>Kumar.</span></h1>
+          <h1>Bittu Kumar.</h1>
           <h2>Software Development <span>&amp; AI/ML</span></h2>
           <p className="hero-desc">
             A B.Tech CSE (AI &amp; ML) undergraduate at Haldia Institute of Technology. Building
@@ -207,7 +207,7 @@ function Hero() {
             <div className="portrait-caption">
               <div>
                 <strong>Bittu Kumar</strong>
-                <span>CSE (AI &amp; ML) · Class of 2028</span>
+                <span>CSE (AI &amp; ML)</span>
               </div>
               <div className="portrait-icon">
                 <Icon name="code" size={24} />
@@ -219,10 +219,6 @@ function Hero() {
           <div>
             <strong>8.8<span>/10</span></strong>
             <span>Current CGPA</span>
-          </div>
-          <div>
-            <strong>03</strong>
-            <span>Oracle certifications</span>
           </div>
           <div>
             <strong>2028</strong>
@@ -577,7 +573,57 @@ function Education() {
   );
 }
 
+function CertificateViewer({ certificate, onClose }) {
+  const dialog = useRef(null);
+  const imagePath = "./certificates/" + certificate.id + ".jpg";
+  const pdfPath = "./certificates/" + certificate.id + ".pdf";
+
+  useEffect(() => {
+    if (dialog.current && !dialog.current.open) {
+      dialog.current.showModal();
+    }
+  }, []);
+
+  return (
+    <dialog
+      className="certificate-dialog"
+      ref={dialog}
+      aria-labelledby="certificate-dialog-title"
+      onClose={onClose}
+      onClick={(event) => {
+        if (event.target === event.currentTarget) dialog.current.close();
+      }}
+    >
+      <div className="certificate-viewer-header">
+        <h2 id="certificate-dialog-title">{certificate.title}</h2>
+        <button
+          type="button"
+          className="icon-button certificate-close"
+          aria-label="Close certificate"
+          onClick={() => dialog.current.close()}
+        >
+          <Icon name="close" />
+        </button>
+      </div>
+      <img
+        className="certificate-image"
+        src={imagePath}
+        alt={"Original Oracle certificate for " + certificate.title + ", issued to Bittu Kumar"}
+        width="1600"
+        height="1236"
+      />
+      <div className="certificate-viewer-footer">
+        <a className="button button-outline" href={pdfPath} target="_blank" rel="noopener noreferrer">
+          <Icon name="book" size={18} />
+          Open PDF
+        </a>
+      </div>
+    </dialog>
+  );
+}
+
 function Certifications() {
+  const [selectedCertificate, setSelectedCertificate] = useState(null);
   return (
     <section id="certifications" className="section wrap">
       <SectionTitle
@@ -585,7 +631,7 @@ function Certifications() {
         title={(
           <>Oracle <span>certifications.</span></>
         )}
-        description="Three Oracle AI credentials earned in October 2025."
+        description="Oracle AI credentials earned in October 2025."
       />
       <div className="cert-grid">
         {certifications.map((cert) => (
@@ -606,9 +652,25 @@ function Certifications() {
               )}
             </p>
             <Tags items={cert.topics} />
+            <div className="certificate-actions">
+              <button
+                type="button"
+                className="button button-outline"
+                aria-label={"View certificate: " + cert.title}
+                onClick={() => setSelectedCertificate(cert)}
+              >
+                View Certificate
+              </button>
+            </div>
           </article>
         ))}
       </div>
+      {selectedCertificate && (
+        <CertificateViewer
+          certificate={selectedCertificate}
+          onClose={() => setSelectedCertificate(null)}
+        />
+      )}
       <div className="workshop-panel panel">
         <span className="icon-tile"><Icon name="book" size={26} /></span>
         <div>

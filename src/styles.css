@@ -372,17 +372,6 @@ h2>span {
   margin: 0 0 22px;
 }
 
-.hero h1 span {
-  background: linear-gradient(110deg,var(--accent) 0%,#8aafff 65%,var(--accent2));
-  background-clip: text;
-  -webkit-background-clip: text;
-  color: transparent;
-}
-
-:root[data-theme="light"] .hero h1 span {
-  background-image: linear-gradient(110deg,#077da8,#4056b9);
-}
-
 .hero h2 {
   font-size: clamp(1.3rem,2.32vw,2rem);
   line-height: 1.25;
@@ -571,7 +560,7 @@ h2>span {
 .hero-stats {
   grid-column: 1/-1;
   display: grid;
-  grid-template-columns: repeat(4,minmax(0,1fr));
+  grid-template-columns: repeat(3,minmax(0,1fr));
   border-block: 1px solid var(--border);
   border-inline: 1px solid var(--border);
   border-radius: 15px;
@@ -1470,7 +1459,71 @@ h2>span {
 }
 
 .cert-card .tags {
+  align-items: flex-start;
+}
+
+.cert-card .tags li {
+  max-width: 100%;
+  overflow-wrap: anywhere;
+}
+
+.certificate-actions {
   margin-top: auto;
+  padding-top: 20px;
+}
+
+.certificate-actions .button {
+  width: 100%;
+  min-height: 44px;
+}
+
+.certificate-dialog {
+  width: min(900px, calc(100% - 28px));
+  max-height: 92dvh;
+  margin: auto;
+  padding: clamp(14px, 3vw, 22px);
+  border: 1px solid var(--strong-border);
+  border-radius: 16px;
+  background: var(--surface);
+  color: var(--text);
+  box-shadow: var(--shadow);
+  overflow: auto;
+}
+
+.certificate-dialog::backdrop {
+  background: #030711c5;
+}
+
+.certificate-viewer-header {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 16px;
+  margin-bottom: 16px;
+}
+
+.certificate-viewer-header h2 {
+  font-size: clamp(1rem, 2.6vw, 1.35rem);
+  line-height: 1.4;
+}
+
+.certificate-close {
+  flex: none;
+}
+
+.certificate-image {
+  width: 100%;
+  height: auto;
+  max-height: 65dvh;
+  object-fit: contain;
+  background: #fff;
+  border-radius: 4px;
+}
+
+.certificate-viewer-footer {
+  display: flex;
+  justify-content: flex-end;
+  padding-top: 16px;
 }
 
 .workshop-panel {
@@ -1810,6 +1863,10 @@ a.contact-item:hover, .contact-item:focus-within {
 
   .hero-stats>div:nth-child(-n+2) {
     border-bottom: 1px solid var(--border);
+  }
+
+  .hero-stats>div:last-child {
+    grid-column: 1 / -1;
   }
 
   .hero-stats strong {

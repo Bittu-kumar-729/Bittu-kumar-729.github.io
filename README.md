@@ -22,6 +22,7 @@ npm run preview
 - `src/data.js`: project links, skills, education, certifications and publicly approved contact information.
 - `src/styles.css`: responsive layout, dark/light themes and motion preferences.
 - `public/resume.pdf`: public-facing résumé.
+- `public/certificates/`: original Oracle certificate pages and rendered previews for the certificate viewer.
 - `public/demos/`: static production snapshots of Daylist and Skylens from [React-Projects](https://github.com/Bittu-kumar-729/React-Projects). Refresh snapshots from their production builds when updating the apps.
 - `docs/`: deployable production build (GitHub Pages: main branch, /docs).
 - `test/`: project data, filter, asset and contact checks.

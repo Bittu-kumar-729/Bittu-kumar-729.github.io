@@ -72,3 +72,25 @@ test("web development skills use concise standard names", () => {
   const webSkills = skills.find(group => group.title === "Web development");
   assert.deepEqual(webSkills.items, ["React.js", "HTML", "CSS", "REST APIs"]);
 });
+
+
+test("homepage name and stats match the approved presentation", () => {
+  const app = readFileSync("src/App.jsx", "utf8");
+  assert.match(app, /<h1>Bittu Kumar\.<\/h1>/);
+  assert.doesNotMatch(app, /Class of 2028/);
+  const stats = app.slice(app.indexOf('className="hero-stats"'), app.indexOf('function SectionTitle'));
+  assert.match(stats, /Current CGPA/);
+  assert.match(stats, /Graduation year/);
+  assert.doesNotMatch(stats, /<span>Oracle certifications<\/span>/);
+});
+
+test("every certificate has an original PDF and a viewable image", () => {
+  for (const certificate of certifications) {
+    const base = "public/certificates/" + certificate.id;
+    assert.equal(readFileSync(base + ".pdf").subarray(0, 5).toString(), "%PDF-");
+    assert.deepEqual([...readFileSync(base + ".jpg").subarray(0, 2)], [255, 216]);
+  }
+  const app = readFileSync("src/App.jsx", "utf8");
+  assert.match(app, /View Certificate/);
+  assert.match(app, /showModal\(\)/);
+});
